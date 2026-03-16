@@ -18,13 +18,18 @@ jobs:
       - name: Install dependencies
         run: pip install vosk sounddevice numpy pyperclip pyautogui keyboard pystray Pillow pyinstaller
 
+      - name: Collect vosk DLL path
+        run: |
+          python -c "import vosk, os; print(os.path.dirname(vosk.__file__))" > vosk_path.txt
+          type vosk_path.txt
+
       - name: Build exe
         shell: cmd
         run: >
           pyinstaller --onefile --windowed --name GiriVoiceTyper
           --add-data "models;models"
-          --hidden-import vosk
-          --hidden-import sounddevice
+          --collect-all vosk
+          --collect-all sounddevice
           --hidden-import pyperclip
           --hidden-import pyautogui
           --hidden-import keyboard

@@ -4,6 +4,13 @@ Tray icon + global hotkey + Vosk STT + text injection
 """
 import sys
 import os
+
+# Fix Vosk DLL path quand packagé avec PyInstaller
+if getattr(sys, 'frozen', False):
+    vosk_path = os.path.join(sys._MEIPASS, 'vosk')
+    if os.path.exists(vosk_path):
+        os.add_dll_directory(vosk_path)
+
 import threading
 import queue
 import json
